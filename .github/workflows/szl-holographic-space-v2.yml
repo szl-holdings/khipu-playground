@@ -123,3 +123,5 @@ jobs:
                   raise SystemExit(f'{entrypoint}: source binding missing')
           PY
           git diff --check
+      - name: Verify Docker static build contract
+        run: python -m unittest discover -s tests -v
