@@ -2,10 +2,22 @@
 
 Operational GitHub-side source mirror of the Hugging Face Space [SZLHOLDINGS/khipu-playground](https://huggingface.co/spaces/SZLHOLDINGS/khipu-playground), wired by the estate wiring lap on 2026-12-08. This repo carries the Space frontend, backend and Dockerfile so the app builds and runs from GitHub, aligned with the live Space.
 
+## Scope and data boundary
+
+The demo builds a hash-chained receipt from a typed claim entirely in the browser using SHA-256 (WebCrypto). Nothing is sent to a server and nothing is signed. Whether the demo is non-clinical or has patient-data, PHI, or synthetic-only restrictions is UNKNOWN.
+
 ## Run it
 
 - ```bash
 docker build -t khipu-playground . && docker run -p 7860:7860 khipu-playground
+## What this is NOT
+
+- It is a research demo, not a product, and the page does not run a Khipu model.
+- The Khipu model family is not qualified for release; the recorded 2/6 abstention result remains a release blocker and `publication_eligible` is false.
+- A receipt proves only that the bytes were hashed in that order in that tab; it does not establish whether the claim is true.
+- The measured 2026-11-14 status used shared `cpu-basic` hardware, with no GPU or performance claims.
+- The Space card describes function and measured status; it is not itself a receipt.
+
 ```
 - Live instance: https://huggingface.co/spaces/SZLHOLDINGS/khipu-playground
 
